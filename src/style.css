@@ -1,0 +1,208 @@
+/* @import "fonts.css"; */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .responsivePanel {
+		@apply fixed bottom-0 w-6 h-6 left-0 z-50 text-white text-center
+		bg-slate-600 before:content-['xs']
+		sm:bg-yellow-400 sm:before:content-['sm']
+		md:bg-red-600 md:before:content-['md']
+		lg:bg-cyan-600 lg:before:content-['lg']
+		xl:bg-green-400 xl:before:content-['xl']
+		2xl:bg-orange-500 2xl:before:content-['2xl']
+	}
+
+    html,body {
+		@apply bg-white m-0 p-0;
+	}
+
+	p {
+		@apply font-hostgrotesk font-light text-[16px] text-gray_default;
+
+		span.date {
+			@apply font-sora;
+		}
+	}
+
+
+	h2 {
+		@apply font-sora text-[18px]/[1] md:text-[22px] text-gray_default w-auto inline-block;
+
+		span {
+			@apply font-bold;
+		}
+	}
+
+	.contentText {
+		@apply px-4 md:px-10 lg:px-20;
+		p {
+			@apply mb-6 last-of-type:mb-0;
+		}
+	}
+
+	.contentTextDetails {
+		h2 {
+			@apply font-sora font-semibold text-[18px]/[1.3] md:text-[20px]/[1.3] text-gray_default;
+		}
+		p {
+			@apply text-[14px]/[1.6] text-gray_default last-of-type:mb-0;
+		}
+
+		ul {
+			@apply list-disc list-inside;
+
+			li{
+				@apply text-[14px]/[1.6] text-gray_default mb-1;
+			}
+		}
+	}
+
+	.rowDetails {
+		@apply flex flex-col md:flex-row justify-start md:justify-between items-start ;
+
+		.leftCol {
+			@apply w-[318px] mb-5 md:mb-0;
+		}
+
+		.rightCol {
+			@apply flex-1 mb-14 md:mb-20;
+		}
+	}
+
+	.h2RoundTitle {
+		@apply relative mb-6;
+		.roundTitle {
+			@apply absolute bottom-0 left-0 h-[22px] border-b-[2px] border-r-[2px] border-green_default rounded-br-[22px];
+		}
+	}
+
+	.h2RoundTitleOverBG {
+		@apply relative z-10 translate-y-[22px];
+
+		.roundTitle {
+			@apply absolute bottom-0 left-0 h-[22px] border-b-[2px] border-r-[2px] border-green_default rounded-br-[22px] bg-white;
+		}
+	}
+
+	.h2wrapper {
+		@apply container relative z-10 pb-2;
+	}
+
+	.eventCardMobileAR {
+		@apply relative w-full h-auto pt-eventcard_mobile rounded-t-[5px] bg-gray_default;
+		.inner {
+			@apply inset-0 absolute z-[2];
+			img{
+				@apply w-full h-full object-cover object-center;	
+			}
+		}
+	}
+
+
+	.h-20 { height: 5rem !important; }
+    .h-10 { height: 2.5rem !important; }
+
+	.gradientLight {
+		@apply bg-gradient-to-r from-[#e3e3e3] to-white ;
+	}
+
+	.frentesBoxWrapper {
+		@apply flex flex-col justify-start items-start;
+
+		a {
+			@apply w-full h-[28px] bg-green_default flex justify-center items-center  text-gray_default text-[16px]/[1] ;
+		}
+	}
+
+	.frentesBox {
+		@apply relative bg-gray_default rounded-t w-full p-6 pb-10 flex-1;
+		
+		.frentesBoxTitle {
+			@apply font-light font-hostgrotesk text-green_default text-[21px]/[1.2] mb-1;
+		}
+	
+		.frentesBoxSubtitle {
+			@apply font-light font-hostgrotesk text-white text-[18px]/[1.2] mb-6;
+		}
+	
+		p {
+			@apply text-[#e3e3e3]/[0.8];
+		}
+	}
+
+	.eventRow {
+		@apply relative flex justify-between items-start w-full xl:w-[95%] pr-2 xl:pr-6;
+	}
+
+	.productsBox {
+		@apply bg-gray_default rounded-t rounded-b-lg p-9;
+
+		p {
+			@apply text-white font-hostgrotesk font-light text-[15px]/[1.8];
+
+			span {
+				@apply text-green_default;
+			}
+		}
+	}
+
+	.formContactWrapper {
+		form {
+			@apply w-full;
+
+			.formRow {
+				@apply grid mb-4;
+			}
+
+			input[type="text"], input[type="email"] {
+				@apply w-full border-none outline-none outline-0 focus:outline-none focus:ring-0 focus:bg-green_default bg-[#d5d6d9] transition-all duration-300 ease-in-out rounded-full px-5 py-3 placeholder:text-gray_default placeholder:font-hostgrotesk placeholder:font-light placeholder:text-[16px]/[1];
+			}
+
+			textarea {
+				@apply w-full border-none outline-none outline-0 focus:outline-none focus:ring-0 focus:bg-green_default bg-[#d5d6d9] transition-all duration-300 ease-in-out rounded-[14px] px-5 py-3 placeholder:text-gray_default placeholder:font-hostgrotesk placeholder:font-light placeholder:text-[16px]/[1];
+			}
+		}
+	}
+
+	.btnGreenPill {
+		@apply font-hostgrotesk font-light text-[15px]/[1] rounded-full px-5 py-2 bg-green_default text-gray_default inline-block;
+	}
+
+	footer {
+		@apply relative;
+
+		p{
+			@apply text-[14px]/[1.4] text-gray_default;
+
+		}
+		
+		.footerMenu {
+			@apply flex flex-col w-40;
+			li {
+				@apply mb-2;
+				a {
+					@apply uppercase text-[13px]/[1] text-gray_default hover:text-green_default;
+				}
+			}
+		}
+
+		.posFooter {
+			li, a {
+				@apply text-[13px]/[1.4] text-gray_default;
+			}
+
+			a {
+				@apply text-gray_default hover:text-green_default transition-all duration-300;
+			}
+		}
+
+
+	}
+
+
+
+
+}
